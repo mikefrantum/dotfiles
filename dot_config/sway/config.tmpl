@@ -323,16 +323,21 @@ assign [app_id="google-chrome"] workspace 1
 assign [app_id="org.chromium.Chromium"] workspace 2
 assign [app_id="org.mozilla.thunderbird_esr"] workspace 3
 assign [app_id="com.slack.Slack"] workspace 5
+assign [app_id="herdr-app"] workspace number 10
+assign [app_id="com.nousresearch.hermes"] workspace number 10
 
 # Workspace assignments — X11 apps (match on class via for_window)
 for_window [app_id="md.obsidian.Obsidian"] move to workspace 6
 for_window [app_id="Alacritty" title="spf"] move to workspace 7
+assign [app_id="spf"] workspace number 7
 
 
 # Autostart — workspace 4 apps
 exec sleep 1 && scrcpy -s 2B011FDH3004TJ --turn-screen-off
 exec sleep 2 && scrcpy -s R52W90F8L8T --turn-screen-off
+{{ if ne .chezmoi.hostname "fedora-laptop" }}
 exec sleep 3 && flatpak run net.jami.Jami
+{{ end }}
 
 # Autostart — main apps
 exec flatpak run ch.protonmail.protonmail-bridge --no-window
@@ -342,6 +347,8 @@ exec sleep 8 && flatpak run md.obsidian.Obsidian
 exec sleep 9 && alacritty -e spf
 exec sleep 12 && flatpak run com.google.Chrome
 exec sleep 20 && flatpak run org.mozilla.thunderbird_esr
+exec sleep 14 && herdr-app
+exec sleep 16 && hermes desktop
 
 # Scratchpad terminal
 for_window [app_id="scratchpadterm"] move scratchpad
