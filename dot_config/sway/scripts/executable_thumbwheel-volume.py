@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import time
 import evdev
 import subprocess
 
@@ -12,13 +13,18 @@ def find_device(name):
             return dev
     return None
 
-device = find_device(DEVICE_NAME)
-if device is None:
-    raise SystemExit(f"Device '{DEVICE_NAME}' not found")
+while True:
+    device = find_device(DEVICE_NAME)
+    if device is None:
+        time.sleep(2)
+        continue
+    try:
+        for event in device.read_loop():
+            if event.type == evdev.ecodes.EV_REL and event.code == REL_HWHEEL:
+                if event.value > 0:
+                    subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "-5%"])
+                elif event.value < 0:
+                    subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "+5%"])
+    except OSError:
+        time.sleep(1)
 
-for event in device.read_loop():
-    if event.type == evdev.ecodes.EV_REL and event.code == REL_HWHEEL:
-        if event.value > 0:
-            subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "-5%"])
-        elif event.value < 0:
-            subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "+5%"])
