@@ -96,6 +96,8 @@ matches:
     replace: "shopify theme list -s kusshi.myshopify.com"
   - trigger: "loginrick"
     replace: "shopify theme list -s rick-templeton.myshopify.com"
+  - trigger: "loginrecherche"
+    replace: "shopify theme list -s rechercheorganics.myshopify.com"
 
   # Greetings
   - trigger: ";;ty"
