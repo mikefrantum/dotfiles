@@ -256,8 +256,8 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
-bindsym $mod+t exec alacritty -e spf 
-bindsym $mod+v exec /bin/sh -c '/usr/bin/cliphist list | rofi -dmenu -i -p clipboard | /usr/bin/cliphist decode | /usr/sbin/wl-copy'
+bindsym $mod+t exec alacritty -e spf
+bindsym $mod+Shift+v exec /bin/sh -c '/usr/bin/cliphist list | rofi -dmenu -i -p clipboard | /usr/bin/cliphist decode | /usr/sbin/wl-copy'
 
 # Phone & Tablet keybinds
 bindsym $mod+p exec /home/mike/.local/bin/scrcpy -s 2B011FDH3004TJ --turn-screen-off
